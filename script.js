@@ -65,22 +65,19 @@
         return;
     }
 
-    var lines = [
-        'initializing session...',
-        'mounting ~/assets  [ok]',
-        'loading index.html [ok]',
-        'loading style.css  [ok]',
-        'loading script.js  [ok]',
-        'starting window manager...',
-        'ready.',
-        '',
-        'Welcome to my website!'
-    ];
-    var html = lines.map(function (l) { return '<span class="line">' + l + '</span>'; }).join('\n');
-    boot.innerHTML = html + '\n<span class="cursor2"></span>';
+    boot.innerHTML =
+        '<div class="boot-intro">' +
+        '<div class="boot-mark" aria-label="N K">' +
+        '<span class="boot-mark-n">N</span>' +
+        '<span class="boot-mark-k">K</span>' +
+        '</div>' +
+        '<div class="boot-name">NITISH KETTAY</div>' +
+        '<div class="boot-role">HARDWARE / SOFTWARE</div>' +
+        '<div class="boot-progress" aria-hidden="true"><span></span></div>' +
+        '</div>';
     var lineEls = boot.querySelectorAll('.line');
     lineEls.forEach(function (el, i) {
-        setTimeout(function () { el.style.opacity = 1; }, i * 160);
+        setTimeout(function () { el.classList.add('visible'); }, 600 + i * 210);
     });
     var skip = function () {
         boot.style.transition = 'opacity .35s ease';
@@ -91,7 +88,7 @@
         window.removeEventListener('click', skip);
         window.removeEventListener('keydown', skip);
     };
-    setTimeout(skip, lineEls.length * 160 + 500);
+    setTimeout(skip, 2800);
     window.addEventListener('click', skip);
     window.addEventListener('keydown', skip);
 })();
