@@ -3,19 +3,10 @@
 
     window.addEventListener('load', function () {
         setTimeout(function () {
-            var t = document.querySelector('.terminal');
-            if (t) t.classList.add('in');
+            var terminal = document.querySelector('.terminal');
+            if (terminal) terminal.classList.add('in');
         }, 3000);
     });
-
-    function tick() {
-        var d = new Date();
-        var h = String(d.getHours()).padStart(2, '0');
-        var mi = String(d.getMinutes()).padStart(2, '0');
-        document.getElementById('clock').textContent = h + ':' + mi;
-    }
-    tick();
-    setInterval(tick, 1000 * 15);
 
     var sections = ['whoami', 'stack', 'projects', 'contact'].map(function (id) {
         return document.getElementById(id);
@@ -34,8 +25,19 @@
         if (atBottom) activeIndex = sections.length - 1;
         btns.forEach(function (b, i) { b.classList.toggle('active', i === activeIndex); });
     }
-    window.addEventListener('scroll', updateActiveWorkspace, { passive: true });
-    window.addEventListener('resize', updateActiveWorkspace);
+
+    var updateScheduled = false;
+    function scheduleWorkspaceUpdate() {
+        if (updateScheduled) return;
+        updateScheduled = true;
+        window.requestAnimationFrame(function () {
+            updateScheduled = false;
+            updateActiveWorkspace();
+        });
+    }
+
+    window.addEventListener('scroll', scheduleWorkspaceUpdate, { passive: true });
+    window.addEventListener('resize', scheduleWorkspaceUpdate);
     updateActiveWorkspace();
 
     function revealGroup(items, opts) {
