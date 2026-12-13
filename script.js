@@ -14,7 +14,7 @@
     var btns = document.querySelectorAll('.ws-btn');
 
     function updateActiveWorkspace() {
-        var refY = document.querySelector('.waybar').offsetHeight + 20;
+        var refY = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) + 1; // Allow for subpixel anchor alignment.
         var activeIndex = 0;
         sections.forEach(function (s, i) {
             if (!s) return;
@@ -23,7 +23,11 @@
         });
         var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
         if (atBottom) activeIndex = sections.length - 1;
-        btns.forEach(function (b, i) { b.classList.toggle('active', i === activeIndex); });
+        btns.forEach(function (b, i) {
+            b.classList.toggle('active', i === activeIndex);
+            if (i === activeIndex) b.setAttribute('aria-current', 'location');
+            else b.removeAttribute('aria-current');
+        });
     }
 
     var updateScheduled = false;

@@ -596,6 +596,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  pointer-events: none;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -780,39 +781,39 @@ footer {
 
 @media (max-width: 640px) {
   :root {
-    --wb-h: 56px;
+    --wb-h: 118px;
   }
 
   .waybar {
-    padding: 0 12px;
+    height: auto;
+    padding: 10px 14px;
   }
 
   .wb-group {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
   }
 
   .workspaces {
-    flex: 1;
-    min-width: 0;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
   }
 
   .ws-btn {
-    flex: 1;
     min-width: 0;
     min-height: 44px;
-    padding: 0 6px;
-    font-size: clamp(10px, 3vw, 12px);
+    padding: 8px 10px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
   .wrap {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   main>section {
-    padding: 48px 0;
+    padding: 56px 0;
   }
 
   .hero {
@@ -842,20 +843,38 @@ footer {
   }
 
   .launcher {
-    padding: 16px;
+    padding: 18px;
+  }
+
+  .tile-group {
+    margin-bottom: 26px;
   }
 
   .tile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .tile {
     min-width: 0;
-    padding: 12px 6px;
+    padding: 14px 6px;
+  }
+
+  .tile-layout {
+    gap: 18px;
   }
 
   .win-body {
-    padding: 16px;
+    padding: 18px;
+  }
+
+  .win-body p {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .toasts {
+    gap: 14px;
   }
 
   .win-links a,
@@ -897,19 +916,6 @@ footer {
 }
 
 @media (max-width: 360px) {
-  .waybar {
-    padding: 0 8px;
-  }
-
-  .workspaces {
-    gap: 3px;
-  }
-
-  .ws-btn {
-    padding: 0 4px;
-    font-size: 10px;
-  }
-
   .wrap {
     padding: 0 12px;
   }
