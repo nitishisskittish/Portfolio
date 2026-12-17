@@ -1,4 +1,34 @@
 (function () {
+
+    var floats = document.querySelectorAll('.float');
+    var topZ = 2;
+    floats.forEach(function (win) {
+        var bar = win.querySelector('.win-bar');
+        var x = 0, y = 0, startX, startY;
+
+        win.addEventListener('pointerdown', function () {
+            floats.forEach(function (w) { w.classList.remove('focused'); });
+            win.classList.add('focused');
+            win.style.zIndex = ++topZ;
+        });
+        bar.addEventListener('pointerdown', function (e) {
+            if (window.innerWidth <= 720) return;
+            startX = e.clientX - x;
+            startY = e.clientY - y;
+            bar.setPointerCapture(e.pointerId);
+        });
+        bar.addEventListener('pointermove', function (e) {
+            if (!bar.hasPointerCapture(e.pointerId)) return;
+            x = e.clientX - startX;
+            y = e.clientY - startY;
+            win.style.translate = x + 'px ' + y + 'px';
+        });
+        bar.addEventListener('dblclick', function () {  // snap back
+            x = y = 0;
+            win.style.translate = '';
+        });
+    });
+
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     window.addEventListener('load', function () {
@@ -8,7 +38,7 @@
         }, 3000);
     });
 
-    var sections = ['whoami', 'stack', 'projects', 'contact'].map(function (id) {
+    var sections = ['about', 'background', 'stack', 'projects', 'contact'].map(function (id) {
         return document.getElementById(id);
     });
     var btns = document.querySelectorAll('.ws-btn');

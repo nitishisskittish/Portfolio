@@ -14,6 +14,19 @@
     href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="background.css">
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nitish Kettay | Computer Systems Engineer" />
+  <meta property="og:description"
+    content="Computer Systems Engineer @ UGA studying electrical hardware and software development" />
+  <meta property="og:url" content="https://nitishisskittish.github.io/Portfolio/" />
+  <meta property="og:image" content="Assets/website_preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nitish Kettay | Computer Systems Engineer" />
+  <meta name="twitter:description"
+    content="Computer Systems Engineer @ UGA studying electrical hardware and software development" />
+  <meta name="twitter:image" content="Assets/hollow.png" />
+
 </head>
 
 <body>
@@ -23,7 +36,8 @@
   <nav class="waybar" aria-label="Section navigation">
     <div class="wb-group">
       <div class="workspaces">
-        <a class="ws-btn" href="#whoami">About</a>
+        <a class="ws-btn" href="#about">About</a>
+        <a class="ws-btn" href="#background">Background</a>
         <a class="ws-btn" href="#stack">Skills</a>
         <a class="ws-btn" href="#projects">Projects</a>
         <a class="ws-btn" href="#contact">Contact</a>
@@ -32,7 +46,7 @@
   </nav>
 
   <main>
-    <section id="whoami" class="hero">
+    <section id="about" class="hero">
       <div class="wrap">
         <div class="terminal">
           <div class="terminal-titlebar">nitishkettay: ~/portfolio — fish — 120x40</div>
@@ -74,7 +88,7 @@
                   class="cmd">cat about.md</span></div>
               <p class="about-out">
                 Working across both hardware and software, I learn as I go, whether that's
-                reading through niche documentation for a microcontroller, or picking up a completely new language to
+                reading through documentation for a microcontroller, or picking up a completely new language to
                 better understand a repository. I figure things out along the way and keep at it until I'm satisfied.
               </p>
               <p class="about-out">
@@ -87,6 +101,9 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="background">
     </section>
 
     <section id="stack">
@@ -182,25 +199,27 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section>
       <div class="wrap">
         <div class="sec-head">
-          <h2>Projects</h2>
+          <h2 id="projects">Projects</h2>
         </div>
 
         <div class="tile-layout">
           <div class="win focused">
             <div class="win-bar">
               <span class="win-dot wip"></span>
-              <span class="win-path">~/Projects/Astraland</span>
+              <span class="win-path">~/projects/astraland</span>
               <span class="win-status wip">IN PROGRESS</span>
             </div>
             <div class="win-body">
               <h3>Astraland</h3>
-              <p>A hyprland rice I'm building. I'm building out my own features (like the statusbar) with quickshell
-                rather than using prebuilt options such as waybar. I plan on slowly adding features to this project as
-                time goes on, with a focus on functionality.</p>
-              <div class="win-stack">QML · Lua · JavaScript</div>
+              <p>A Hyprland config I'm building. Using Quickshell and QML, I'm developing my own UI elements, inspired
+                by some of my favorite video games, for a techy, hyper-stylistic design. So far, I've built a custom
+                notification daemon, status bar, application launcher, and lock screen. I've also implemented matugen to
+                dynamically theme GTK applications and quickshell elements based on the color palette of the current
+                wallpaper.</p>
+              <div class="win-stack">QML · Lua</div>
               <div class="win-links"><a href="https://github.com/nitishisskittish/Astraland">repo</a></div>
             </div>
           </div>
@@ -208,7 +227,7 @@
           <div class="win">
             <div class="win-bar">
               <span class="win-dot live"></span>
-              <span class="win-path">~/Projects/Astrapad</span>
+              <span class="win-path">~/projects/astrapad</span>
               <span class="win-status live">SHIPPED</span>
             </div>
             <div class="win-body">
@@ -223,12 +242,13 @@
           <div class="win">
             <div class="win-bar">
               <span class="win-dot live"></span>
-              <span class="win-path">~/Projects/Post-impact</span>
+              <span class="win-path">~/projects/post-impact</span>
               <span class="win-status live">SHIPPED</span>
             </div>
             <div class="win-body">
               <h3>Post-Impact</h3>
-              <p>A VR experience developed for the TSA Emory Game Design Challenge — combining immersive storytelling,
+              <p>A VR experience developed for the TSA X Emory SPARC VR Design Competition — combining immersive
+                storytelling,
                 interactive gameplay, and innovative use of virtual reality technology. I led development of the backend
                 infrastructure that tied all the minigames together, including the reassignment and handoff of physical
                 player controls across the four minigames.</p>
@@ -275,7 +295,7 @@
             <div class="toast-body">
               <div class="toast-app"><span>File</span></div>
               <div class="toast-title">Resume</div>
-              <a href="Assets/Nitish Kettay - Resume.pdf" download>Download Nitish_Kettay - Resume.pdf</a>
+              <a href="Assets/Nitish_Kettay.pdf" download>Download Nitish_Kettay.pdf</a>
             </div>
           </div>
         </div>
@@ -284,6 +304,8 @@
 
 
     <script src="script.js"></script>
+    <script src="background.js"></script>
+
 </body>
 
 </html>

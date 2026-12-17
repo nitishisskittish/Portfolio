@@ -1,0 +1,287 @@
+  .bg-split {
+    display: grid;
+    grid-template-columns: 1fr 2.1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .bg-rail {
+    order: -1;
+  }
+
+  .bg-body {
+    display: flex;
+  }
+
+  .bg-feed {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    overflow: clip;
+    position: relative;
+    transition: height .3s;
+  }
+
+  .bg-list {
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .bg-feed.above {
+    -webkit-mask-image: linear-gradient(transparent, #000 56px);
+    mask-image: linear-gradient(transparent, #000 56px);
+  }
+
+  .bg-feed.below {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 56px), transparent);
+  }
+
+  .bg-feed.above.below {
+    -webkit-mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  }
+
+  .card {
+    position: relative;
+    border-bottom: 1px solid var(--border-in);
+    padding: 0 18px;
+    opacity: .45;
+    cursor: pointer;
+    transition: opacity .35s;
+  }
+
+  .card:last-child {
+    border-bottom: 0;
+  }
+
+  .card.active {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .card-top {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    overflow: hidden;
+    padding: 16px 0 12px;
+  }
+
+  .thumb {
+    position: relative;
+    flex: 0 0 64px;
+    height: 64px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font: 16px var(--font-pixel);
+    color: #1c1a24;
+    background: var(--fg-dim);
+    overflow: hidden;
+  }
+
+  .thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .card-text {
+    min-width: 0;
+    padding-right: 18px;
+  }
+
+  .card h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .card-sum {
+    margin: 4px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-meta {
+    font-size: 12.5px;
+    color: var(--fg-dim);
+  }
+
+  .drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1), visibility .45s;
+  }
+
+  .active .drawer {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .drawer>div {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .drawer ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+    font-size: 13.5px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 14px;
+    font-size: 12px;
+    color: var(--fg-dim);
+  }
+
+  .tags:empty {
+    padding-bottom: 4px;
+  }
+
+  .tags span,
+  .tags a {
+    border: 1px solid var(--border-in);
+    border-radius: 6px;
+    padding: 1px 8px;
+  }
+
+  .tags a {
+    color: var(--fg-dim);
+    border-color: var(--fg-dim);
+  }
+
+  .bg-marks {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .bg-marks:empty {
+    display: none;
+  }
+
+  .bg-marks button {
+    width: 6px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: var(--border-in);
+    cursor: pointer;
+    transition: height .3s, background .3s;
+  }
+
+  .bg-marks button[aria-current="true"] {
+    height: 34px;
+    background: var(--purple-lt);
+  }
+
+  .bg-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bg-tab {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border-in);
+    background: rgba(var(--panel-rgb), var(--panel-a));
+    backdrop-filter: blur(8px);
+    color: var(--fg-dim);
+    font: 13px var(--font-mono);
+    cursor: pointer;
+  }
+
+  .bg-tab:hover {
+    color: var(--fg);
+    border-color: var(--fg-dim);
+  }
+
+  .bg-tab[aria-pressed="true"] {
+    background: var(--purple-lt);
+    border-color: var(--purple-lt);
+    color: var(--bg);
+  }
+
+  @media (max-width: 720px) {
+    .bg-rail .bg-tab {
+      padding: 10px 8px;
+      font-size: 12px;
+    }
+
+    .bg-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bg-rail {
+      order: -1;
+      flex-direction: row;
+    }
+
+    .bg-tab {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .thumb {
+      flex-basis: 48px;
+      height: 48px;
+      font-size: 12px;
+    }
+
+    .card {
+      padding: 0 12px;
+    }
+  }
+
+  .live-dot {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: live-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes live-pulse {
+    50% {
+      opacity: .25;
+      box-shadow: 0 0 8px var(--green);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .bg-feed,
+    .bg-list,
+    .card,
+    .drawer,
+    .bg-marks button {
+      transition: none;
+    }
+
+    .live-dot {
+      animation: none;
+    }
+  }
