@@ -1,0 +1,11 @@
+# robots.txt for Nitish Kettay Portfolio
+# https://nitishisskittish.github.io/Portfolio/
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://nitishisskittish.github.io/Portfolio/sitemap.xml
+
+# Allow all crawlers to index this portfolio site
+Crawl-delay: 1

@@ -87,7 +87,6 @@
         }, { threshold: opts.threshold || 0.2 });
         items.forEach(function (el) { io.observe(el); });
     }
-
     revealGroup(document.querySelectorAll('.sec-head'), { threshold: 0.4 });
     revealGroup(document.querySelectorAll('.launcher'), { threshold: 0.15 });
     revealGroup(document.querySelectorAll('.tile-layout .win'), { stagger: 100, threshold: 0.2 });
@@ -128,3 +127,5 @@
     window.addEventListener('click', skip);
     window.addEventListener('keydown', skip);
 })();
+
+document.getElementById('year').textContent = new Date().getFullYear();
